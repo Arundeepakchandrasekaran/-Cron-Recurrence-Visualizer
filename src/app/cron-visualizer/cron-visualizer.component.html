@@ -1,0 +1,22 @@
+
+<div class="cron-container">
+  <h3>Part 1: Cron Expression Evaluator</h3>
+
+  <div>
+    <label>Cron Expression</label>
+    <input
+      [(ngModel)]="cronExpression"
+      (input)="onCronChange()"
+      placeholder="e.g., 0 15 12 1 JAN MON"
+      class="cron-input"
+    />
+  </div>
+
+  <div class="parsed-fields">
+    <h4>Parsed Fields</h4>
+    <div *ngFor="let field of parsedFields">
+      <strong>{{ field.label }}:</strong> {{ field.value }}
+      <span *ngIf="field.active"> (active)</span>
+    </div>
+  </div>
+</div>

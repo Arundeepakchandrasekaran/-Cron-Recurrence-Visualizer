@@ -1,0 +1,36 @@
+
+<h3>Part 2: Recurrence Pattern Generator</h3>
+
+<div>
+  <label>Recurrence Pattern</label>
+  <select [(ngModel)]="pattern" (change)="updateDescription()">
+    <option value="daily">Daily</option>
+    <option value="weekly">Weekly</option>
+    <option value="monthly">Monthly</option>
+  </select>
+</div>
+
+<div>
+  <label>Time</label>
+  <input type="time" [(ngModel)]="time" (change)="updateDescription()" />
+</div>
+
+<div *ngIf="pattern === 'weekly'">
+  <label>Days of Week</label>
+  <div class="checkbox-group">
+    <label *ngFor="let day of daysOfWeek">
+      <input type="checkbox" [value]="day" (change)="toggleDay(day, $event)" />
+      {{ day }}
+    </label>
+  </div>
+</div>
+
+<div *ngIf="pattern === 'monthly'">
+  <label>Day of Month</label>
+  <input type="number" min="1" max="31" [(ngModel)]="dayOfMonth" (input)="updateDescription()" />
+</div>
+
+<div class="description-box">
+  <strong>Generated Description:</strong>
+  <p>{{ description }}</p>
+</div>
